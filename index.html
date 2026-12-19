@@ -228,7 +228,7 @@ button:disabled{
 
 .status.active{background:#254c7a}
 .status.success{background:#176b48}
-.status.dq{background:#8c2525}
+.status.{background:#8c2525}
 
 .team-display{
     text-align:center;
@@ -292,7 +292,7 @@ th,td{
 
 th{color:#ffd54a}
 
-.result-dq{color:#ff6868;font-weight:bold}
+.result-{color:#ff6868;font-weight:bold}
 .result-correct{color:#39d995;font-weight:bold}
 
 @media(max-width:850px){
@@ -853,7 +853,7 @@ function updateElapsed(){
     if(elapsedMs>=timeLimit*1000){
         elapsedMs=timeLimit*1000;
         updateTimerDisplay();
-        finishTurn("DQ – TIME EXPIRED");
+        finishTurn(" – TIME EXPIRED");
         return;
     }
 
@@ -914,7 +914,7 @@ function passWord(){
     addHistory("PASS");
 
     if(passes>=maxPasses){
-        finishTurn("DQ – 3 PASSES");
+        finishTurn("DQ – PASS");
         return;
     }
 
