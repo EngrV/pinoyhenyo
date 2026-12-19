@@ -1,0 +1,1133 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pinoy Henyo - Game Show Edition</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+    margin:0;
+    padding:20px;
+    font-family:Arial,sans-serif;
+    background:#101827;
+    color:white;
+}
+
+.container{
+    max-width:1400px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+    color:#ffd54a;
+    font-size:45px;
+    margin-bottom:25px;
+    text-shadow:0 0 15px #ffd54a66;
+}
+
+h2,h3{color:#ffd54a}
+
+.panel{
+    background:#1c293b;
+    padding:22px;
+    border-radius:15px;
+    margin-bottom:20px;
+    border:1px solid #34445c;
+}
+
+input,textarea{
+    width:100%;
+    padding:12px;
+    margin:7px 0;
+    border:none;
+    border-radius:7px;
+    font-size:16px;
+}
+
+button{
+    padding:14px 20px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+    font-size:16px;
+    margin:5px 3px;
+    transition:.2s;
+}
+
+button:hover:not(:disabled){
+    transform:scale(1.04);
+}
+
+button:disabled{
+    opacity:.4;
+    cursor:not-allowed;
+}
+
+.primary{background:#ffd54a;color:#111}
+.green{background:#20c878;color:white}
+.red{background:#e84b4b;color:white}
+.blue{background:#3989ee;color:white}
+.gray{background:#596579;color:white}
+
+.hidden{display:none!important}
+
+.setup-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+.game-layout{
+    display:grid;
+    grid-template-columns:1fr 1.25fr;
+    gap:20px;
+}
+
+.wheel-container{
+    position:relative;
+    width:min(100%,420px);
+    margin:25px auto;
+    aspect-ratio:1;
+}
+
+.pointer{
+    position:absolute;
+    z-index:5;
+    top:-13px;
+    left:50%;
+    transform:translateX(-50%);
+    width:0;
+    height:0;
+    border-left:18px solid transparent;
+    border-right:18px solid transparent;
+    border-top:38px solid white;
+}
+
+.spin-wheel{
+    width:100%;
+    height:100%;
+    border-radius:50%;
+    border:9px solid white;
+    position:relative;
+    overflow:hidden;
+    background:conic-gradient(
+        #e94d4d 0deg 90deg,
+        #3989ee 90deg 180deg,
+        #20b978 180deg 270deg,
+        #a45be6 270deg 360deg
+    );
+    transition:transform 4s cubic-bezier(.12,.75,.15,1);
+    box-shadow:0 0 25px #0008;
+}
+
+.wheel-label{
+    position:absolute;
+    width:50%;
+    height:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-weight:900;
+    font-size:clamp(15px,3vw,22px);
+    color:white;
+    text-shadow:2px 2px 3px #000;
+}
+
+.wheel-label:nth-child(1){
+    top:0;right:0;padding:20px 0 0 20px;
+}
+.wheel-label:nth-child(2){
+    bottom:0;right:0;padding:0 0 20px 20px;
+}
+.wheel-label:nth-child(3){
+    bottom:0;left:0;padding:0 20px 20px 0;
+}
+.wheel-label:nth-child(4){
+    top:0;left:0;padding:20px 20px 0 0;
+}
+
+.wheel-center{
+    position:absolute;
+    width:85px;
+    height:85px;
+    background:white;
+    color:#172033;
+    border-radius:50%;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    z-index:3;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:900;
+    border:5px solid #ffd54a;
+}
+
+.category-display{
+    text-align:center;
+    font-size:28px;
+    color:#ffd54a;
+    font-weight:bold;
+    margin:15px 0;
+}
+
+.word-display{
+    background:#101827;
+    border:4px solid #ffd54a;
+    padding:35px 15px;
+    border-radius:15px;
+    font-size:clamp(48px,7vw,90px);
+    font-weight:900;
+    text-align:center;
+    color:#ffd54a;
+    min-height:210px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    word-break:break-word;
+    text-shadow:0 0 20px #ffd54a55;
+    box-shadow:inset 0 0 25px #0008,0 0 15px #ffd54a22;
+}
+
+.timer{
+    font-size:clamp(65px,9vw,110px);
+    font-weight:900;
+    text-align:center;
+    margin:15px 0 25px;
+    font-variant-numeric:tabular-nums;
+    color:#20e89a;
+    text-shadow:0 0 20px #20e89a55;
+    letter-spacing:3px;
+}
+
+.timer.warning{
+    color:#ff3d3d;
+    text-shadow:0 0 25px #ff0000;
+    animation:blink .5s infinite;
+}
+
+@keyframes blink{
+    50%{opacity:.4}
+}
+
+.status{
+    text-align:center;
+    font-size:26px;
+    font-weight:bold;
+    padding:15px;
+    border-radius:8px;
+    margin:12px 0;
+}
+
+.status.active{background:#254c7a}
+.status.success{background:#176b48}
+.status.dq{background:#8c2525}
+
+.team-display{
+    text-align:center;
+    font-size:35px;
+    font-weight:900;
+    color:#ffd54a;
+}
+
+.button-group{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:5px;
+    margin:12px 0;
+}
+
+.button-group button{
+    flex:1;
+    min-width:120px;
+}
+
+.music-panel{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:center;
+    gap:15px;
+    background:#101827;
+    padding:15px;
+    border-radius:10px;
+    margin-top:15px;
+}
+
+.music-panel label{
+    color:#ffd54a;
+    font-weight:bold;
+}
+
+.music-panel input{
+    width:150px;
+    margin:0;
+}
+
+.small-note{
+    color:#b8c3d4;
+    font-size:13px;
+}
+
+table{
+    width:100%;
+    border-collapse:collapse;
+    margin-top:10px;
+    font-size:14px;
+}
+
+th,td{
+    padding:11px;
+    text-align:center;
+    border-bottom:1px solid #3b4a60;
+}
+
+th{color:#ffd54a}
+
+.result-dq{color:#ff6868;font-weight:bold}
+.result-correct{color:#39d995;font-weight:bold}
+
+@media(max-width:850px){
+    .game-layout,.setup-grid{grid-template-columns:1fr}
+    body{padding:10px}
+    .team-display{font-size:27px}
+    .word-display{min-height:150px}
+    .timer{font-size:65px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<h1>🎯 PINOY HENYO</h1>
+
+<div id="setupPanel" class="panel">
+    <h2>GAME SETUP</h2>
+
+    <label>Team Names (one team per line)</label>
+    <textarea id="teamInput" rows="4" placeholder="Team 1&#10;Team 2&#10;Team 3"></textarea>
+
+    <div class="setup-grid">
+        <div>
+            <label>Time Limit (seconds)</label>
+            <input type="number" id="timeLimit" value="60" min="1">
+        </div>
+        <div>
+            <label>Maximum Passes</label>
+            <input type="number" id="maxPasses" value="3" min="1">
+        </div>
+    </div>
+
+    <h3>WORD BANK</h3>
+
+    <label>TAO</label>
+    <textarea id="peopleWords" rows="4">Guro
+Doktor
+Pulis
+Pangulo
+Magsasaka
+Chef
+Singer
+Aktres
+Bumbero
+Dentista</textarea>
+
+    <label>BAGAY</label>
+    <textarea id="thingWords" rows="4">Cellphone
+Computer
+Telebisyon
+Lamesa
+Upuan
+Payong
+Sapatos
+Bag
+Radyo
+Kamera</textarea>
+
+    <label>HAYOP</label>
+    <textarea id="animalWords" rows="4">Aso
+Pusa
+Elepante
+Leon
+Unggoy
+Kabayo
+Buwaya
+Pagong
+Manok
+Kambing</textarea>
+
+    <label>LUGAR</label>
+    <textarea id="placeWords" rows="4">Paaralan
+Simbahan
+Ospital
+Palengke
+Paliparan
+Beach
+Restaurant
+Hotel
+Barangay Hall
+Mall</textarea>
+
+    <button class="primary" onclick="startGame()">START GAME</button>
+</div>
+
+<div id="gamePanel" class="hidden">
+
+    <div class="panel">
+        <div class="team-display" id="currentTeam">TEAM 1</div>
+        <div class="small-note" style="text-align:center" id="teamProgress"></div>
+    </div>
+
+    <div class="game-layout">
+
+        <div class="panel">
+            <h2 style="text-align:center">CATEGORY SPINNER</h2>
+
+            <div class="wheel-container">
+                <div class="pointer"></div>
+                <div class="spin-wheel" id="wheel">
+                    <div class="wheel-label">TAO</div>
+                    <div class="wheel-label">BAGAY</div>
+                    <div class="wheel-label">HAYOP</div>
+                    <div class="wheel-label">LUGAR</div>
+                </div>
+                <div class="wheel-center">SPIN</div>
+            </div>
+
+            <div class="button-group">
+                <button class="primary" id="spinButton" onclick="spinWheel()">SPIN CATEGORY</button>
+            </div>
+
+            <div class="category-display" id="categoryDisplay">WAITING FOR SPIN</div>
+        </div>
+
+        <div class="panel">
+            <h2 style="text-align:center">GAME AREA</h2>
+
+            <div class="timer" id="timer">00:00.000</div>
+
+            <div class="word-display" id="wordDisplay">READY?</div>
+
+            <div class="status active" id="status">SPIN A CATEGORY TO BEGIN</div>
+
+            <div style="text-align:center;font-size:20px">
+                PASS COUNT: <strong id="passCount">0</strong>
+            </div>
+
+            <div class="button-group">
+                <button class="green" id="showButton" onclick="showWord()" disabled>SHOW WORD</button>
+                <button class="blue" id="passButton" onclick="passWord()" disabled>PASS</button>
+                <button class="green" id="correctButton" onclick="correctAnswer()" disabled>CORRECT</button>
+            </div>
+
+            <div class="button-group">
+                <button class="gray" id="pauseButton" onclick="pauseTimer()" disabled>PAUSE</button>
+                <button class="red" onclick="nextTeam()">NEXT TEAM</button>
+            </div>
+
+            <div class="music-panel">
+                <button class="primary" id="musicButton" onclick="toggleMusic()">▶ START INTENSE MUSIC</button>
+                <label for="volume">VOLUME</label>
+                <input type="range" id="volume" min="0" max="100" value="45" oninput="setMusicVolume(this.value)">
+            </div>
+
+            <p class="small-note" style="text-align:center">
+                Music is original synthesized background audio. Browser audio may require a button click to start.
+            </p>
+        </div>
+    </div>
+
+    <div class="panel">
+        <h2>TEAM RECORDS</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Team</th>
+                    <th>Result</th>
+                    <th>Time</th>
+                    <th>Passes</th>
+                    <th>Category</th>
+                </tr>
+            </thead>
+            <tbody id="recordsTable"></tbody>
+        </table>
+    </div>
+
+    <div class="panel">
+        <h2>GAME HISTORY</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Team</th>
+                    <th>Word</th>
+                    <th>Action</th>
+                    <th>Time</th>
+                </tr>
+            </thead>
+            <tbody id="historyTable"></tbody>
+        </table>
+    </div>
+
+    <div class="panel">
+        <button class="primary" onclick="restartGame()">RESTART GAME</button>
+        <button class="gray" onclick="backToSetup()">BACK TO SETUP</button>
+    </div>
+</div>
+</div>
+
+<script>
+let teams=[];
+let currentTeamIndex=0;
+let wordBank={};
+let currentCategory="";
+let currentWord="";
+
+let passes=0;
+let maxPasses=3;
+let timeLimit=60;
+
+let elapsedMs=0;
+let startTime=0;
+let timerInterval=null;
+
+let running=false;
+let turnCompleted=false;
+let categorySpinning=false;
+let wordShown=false;
+
+let records=[];
+let history=[];
+let rotation=0;
+
+// MUSIC ENGINE
+let audioContext=null;
+let masterGain=null;
+let musicInterval=null;
+let musicPlaying=false;
+let musicStep=0;
+
+const melody=[
+    110,110,146.83,110,
+    130.81,130.81,164.81,130.81,
+    98,98,130.81,98,
+    110,110,146.83,110
+];
+
+function initializeAudio(){
+    if(audioContext) return;
+
+    const AudioContextClass =
+        window.AudioContext || window.webkitAudioContext;
+
+    if(!AudioContextClass){
+        alert("Your browser does not support Web Audio.");
+        return;
+    }
+
+    audioContext=new AudioContextClass();
+
+    masterGain=audioContext.createGain();
+    masterGain.gain.value=
+        Number(document.getElementById("volume").value)/100;
+
+    masterGain.connect(audioContext.destination);
+}
+
+function setMusicVolume(value){
+    if(masterGain){
+        masterGain.gain.setTargetAtTime(
+            Number(value)/100,
+            audioContext.currentTime,
+            0.05
+        );
+    }
+}
+
+function playTone(frequency,duration,type,volume){
+    if(!audioContext || !masterGain) return;
+
+    const oscillator=audioContext.createOscillator();
+    const gain=audioContext.createGain();
+
+    oscillator.type=type;
+    oscillator.frequency.setValueAtTime(
+        frequency,audioContext.currentTime
+    );
+
+    gain.gain.setValueAtTime(
+        volume,audioContext.currentTime
+    );
+
+    gain.gain.exponentialRampToValueAtTime(
+        0.001,audioContext.currentTime+duration
+    );
+
+    oscillator.connect(gain);
+    gain.connect(masterGain);
+
+    oscillator.start();
+    oscillator.stop(audioContext.currentTime+duration);
+}
+
+function playMusicBeat(){
+    if(!musicPlaying || !audioContext) return;
+
+    const note=melody[musicStep%melody.length];
+
+    // Deep rhythmic bass
+    playTone(note/2,0.45,"sawtooth",0.16);
+
+    // Suspenseful upper note
+    if(musicStep%2===0){
+        playTone(note*2,0.25,"triangle",0.045);
+    }
+
+    // Game-show percussion pulse
+    if(musicStep%4===0){
+        playTone(65,0.18,"sine",0.32);
+    }
+
+    // Short high-frequency tension accents
+    if(musicStep%8===6){
+        playTone(440,0.12,"square",0.025);
+        playTone(554.37,0.12,"square",0.025);
+    }
+
+    musicStep++;
+}
+
+async function startMusic(){
+    initializeAudio();
+
+    if(!audioContext) return;
+
+    await audioContext.resume();
+
+    if(musicPlaying) return;
+
+    musicPlaying=true;
+    musicStep=0;
+
+    setMusicVolume(document.getElementById("volume").value);
+
+    playMusicBeat();
+
+    musicInterval=setInterval(playMusicBeat,350);
+
+    document.getElementById("musicButton").textContent=
+        "■ STOP INTENSE MUSIC";
+}
+
+function stopMusic(){
+    musicPlaying=false;
+
+    if(musicInterval){
+        clearInterval(musicInterval);
+        musicInterval=null;
+    }
+
+    document.getElementById("musicButton").textContent=
+        "▶ START INTENSE MUSIC";
+}
+
+function toggleMusic(){
+    if(musicPlaying){
+        stopMusic();
+    }else{
+        startMusic();
+    }
+}
+
+// GAME LOGIC
+
+function getWords(id){
+    return document.getElementById(id).value
+        .split("\n").map(w=>w.trim()).filter(w=>w.length>0);
+}
+
+function startGame(){
+    const teamNames=document.getElementById("teamInput").value
+        .split("\n").map(t=>t.trim()).filter(t=>t.length>0);
+
+    if(!teamNames.length){
+        alert("Please enter at least one team.");
+        return;
+    }
+
+    timeLimit=Number(document.getElementById("timeLimit").value);
+    maxPasses=Number(document.getElementById("maxPasses").value);
+
+    if(!Number.isFinite(timeLimit)||timeLimit<=0||
+       !Number.isInteger(maxPasses)||maxPasses<1){
+        alert("Enter a valid time limit and maximum passes.");
+        return;
+    }
+
+    teams=teamNames;
+    currentTeamIndex=0;
+
+    wordBank={
+        TAO:getWords("peopleWords"),
+        BAGAY:getWords("thingWords"),
+        HAYOP:getWords("animalWords"),
+        LUGAR:getWords("placeWords")
+    };
+
+    const totalWords=Object.values(wordBank)
+        .reduce((a,b)=>a+b.length,0);
+
+    if(totalWords===0){
+        alert("Please enter words in the word bank.");
+        return;
+    }
+
+    records=[];
+    history=[];
+
+    document.getElementById("setupPanel").classList.add("hidden");
+    document.getElementById("gamePanel").classList.remove("hidden");
+
+    resetTurn();
+    updateDisplay();
+    renderRecords();
+    renderHistory();
+
+    // Attempt audio initialization after user interaction.
+    startMusic();
+}
+
+function resetTurn(){
+    stopInterval();
+    stopMusic();
+
+    elapsedMs=0;
+    passes=0;
+    currentCategory="";
+    currentWord="";
+
+    running=false;
+    turnCompleted=false;
+    categorySpinning=false;
+    wordShown=false;
+
+    document.getElementById("timer").classList.remove("warning");
+    document.getElementById("timer").textContent="00:00.000";
+
+    document.getElementById("wordDisplay").textContent="READY?";
+    document.getElementById("categoryDisplay").textContent="WAITING FOR SPIN";
+    document.getElementById("status").textContent="SPIN A CATEGORY TO BEGIN";
+    document.getElementById("status").className="status active";
+    document.getElementById("passCount").textContent="0";
+
+    document.getElementById("wheel").style.transform="rotate(0deg)";
+    rotation=0;
+
+    updateButtons();
+}
+
+function updateDisplay(){
+    if(!teams.length)return;
+
+    document.getElementById("currentTeam").textContent=
+        teams[currentTeamIndex];
+
+    document.getElementById("teamProgress").textContent=
+        "TEAM "+(currentTeamIndex+1)+" OF "+teams.length;
+}
+
+function updateButtons(){
+    const available=!turnCompleted;
+
+    document.getElementById("spinButton").disabled=
+        !available||categorySpinning||!!currentCategory;
+
+    document.getElementById("showButton").disabled=
+        !available||!currentCategory||wordShown||categorySpinning;
+
+    document.getElementById("passButton").disabled=
+        !available||!wordShown||!running;
+
+    document.getElementById("correctButton").disabled=
+        !available||!wordShown||!running;
+
+    document.getElementById("pauseButton").disabled=
+        !available||!running;
+}
+
+const categories=["TAO","BAGAY","HAYOP","LUGAR"];
+
+function spinWheel(){
+    if(turnCompleted||categorySpinning||currentCategory)return;
+
+    const availableCategories=categories.filter(c=>wordBank[c].length>0);
+
+    if(!availableCategories.length){
+        alert("All words have been used!");
+        return;
+    }
+
+    categorySpinning=true;
+    updateButtons();
+
+    const selected=availableCategories[
+        Math.floor(Math.random()*availableCategories.length)
+    ];
+
+    const index=categories.indexOf(selected);
+    const centers=[45,135,225,315];
+
+    const extra=5*360;
+    const current=rotation%360;
+    const adjustment=(360-centers[index]-current+360)%360;
+
+    rotation+=extra+adjustment;
+
+    document.getElementById("wheel").style.transform=
+        "rotate("+rotation+"deg)";
+
+    setTimeout(()=>{
+        if(turnCompleted)return;
+
+        currentCategory=selected;
+
+        document.getElementById("categoryDisplay").textContent=
+            "CATEGORY: "+selected;
+
+        document.getElementById("status").textContent=
+            "CATEGORY SELECTED! CLICK SHOW WORD.";
+
+        categorySpinning=false;
+        updateButtons();
+    },4100);
+}
+
+function getRandomWord(){
+    const words=wordBank[currentCategory];
+
+    if(!words||!words.length)return null;
+
+    const index=Math.floor(Math.random()*words.length);
+
+    return words.splice(index,1)[0];
+}
+
+function showWord(){
+    if(!currentCategory||turnCompleted||wordShown)return;
+
+    const word=getRandomWord();
+
+    if(!word){
+        document.getElementById("status").textContent=
+            "NO MORE WORDS IN THIS CATEGORY.";
+        return;
+    }
+
+    currentWord=word;
+    wordShown=true;
+
+    document.getElementById("wordDisplay").textContent=currentWord;
+    document.getElementById("status").textContent="GUESS THE WORD!";
+
+    startTimer();
+    addHistory("SHOW WORD");
+    updateButtons();
+
+    if(!musicPlaying)startMusic();
+}
+
+function startTimer(){
+    if(running||turnCompleted)return;
+
+    running=true;
+    startTime=performance.now()-elapsedMs;
+
+    timerInterval=setInterval(updateElapsed,10);
+    updateButtons();
+}
+
+function updateElapsed(){
+    if(!running||turnCompleted)return;
+
+    elapsedMs=performance.now()-startTime;
+
+    if(elapsedMs>=timeLimit*1000){
+        elapsedMs=timeLimit*1000;
+        updateTimerDisplay();
+        finishTurn("DQ – TIME EXPIRED");
+        return;
+    }
+
+    updateTimerDisplay();
+}
+
+function updateTimerDisplay(){
+    const total=Math.floor(elapsedMs);
+
+    const minutes=Math.floor(total/60000);
+    const seconds=Math.floor((total%60000)/1000);
+    const milliseconds=total%1000;
+
+    document.getElementById("timer").textContent=
+        String(minutes).padStart(2,"0")+":"+
+        String(seconds).padStart(2,"0")+"."+
+        String(milliseconds).padStart(3,"0");
+
+    const remaining=timeLimit*1000-elapsedMs;
+
+    document.getElementById("timer").classList.toggle(
+        "warning",remaining<=10000
+    );
+}
+
+function stopInterval(){
+    if(timerInterval){
+        clearInterval(timerInterval);
+        timerInterval=null;
+    }
+    running=false;
+}
+
+function pauseTimer(){
+    if(!running||turnCompleted)return;
+
+    updateElapsed();
+
+    if(turnCompleted)return;
+
+    stopInterval();
+
+    document.getElementById("status").textContent="TIMER PAUSED";
+    updateButtons();
+}
+
+function passWord(){
+    if(!wordShown||!running||turnCompleted)return;
+
+    updateElapsed();
+
+    if(turnCompleted)return;
+
+    passes++;
+
+    document.getElementById("passCount").textContent=passes;
+
+    addHistory("PASS");
+
+    if(passes>=maxPasses){
+        finishTurn("DQ – 3 PASSES");
+        return;
+    }
+
+    const nextWord=getRandomWord();
+
+    if(!nextWord){
+        finishTurn("DQ – NO MORE WORDS");
+        return;
+    }
+
+    currentWord=nextWord;
+
+    document.getElementById("wordDisplay").textContent=currentWord;
+    document.getElementById("status").textContent=
+        "PASSED! GUESS THE NEXT WORD.";
+
+    updateButtons();
+}
+
+function correctAnswer(){
+    if(!wordShown||!running||turnCompleted)return;
+
+    updateElapsed();
+
+    if(turnCompleted)return;
+
+    addHistory("CORRECT");
+    finishTurn("CORRECT");
+}
+
+function finishTurn(result){
+    if(turnCompleted)return;
+
+    if(running){
+        elapsedMs=performance.now()-startTime;
+    }
+
+    if(result==="DQ – TIME EXPIRED"){
+        elapsedMs=timeLimit*1000;
+    }
+
+    stopInterval();
+    stopMusic();
+
+    turnCompleted=true;
+
+    records.push({
+        team:teams[currentTeamIndex],
+        result:result,
+        time:elapsedMs,
+        passes:passes,
+        category:currentCategory||"-"
+    });
+
+    document.getElementById("status").textContent=result;
+    document.getElementById("status").className=
+        result==="CORRECT"?"status success":"status dq";
+
+    document.getElementById("wordDisplay").textContent=
+        result==="CORRECT"?"CORRECT!":
+        result==="DQ – TIME EXPIRED"?"TIME EXPIRED!":
+        result==="DQ – 3 PASSES"?"3 PASSES!":
+        "DISQUALIFIED!";
+
+    updateTimerDisplay();
+    updateButtons();
+    renderRecords();
+}
+
+function addHistory(action){
+    history.push({
+        team:teams[currentTeamIndex],
+        word:currentWord,
+        action:action,
+        time:elapsedMs
+    });
+
+    renderHistory();
+}
+
+function formatTime(ms){
+    const total=Math.floor(ms);
+
+    const minutes=Math.floor(total/60000);
+    const seconds=Math.floor((total%60000)/1000);
+    const milliseconds=total%1000;
+
+    return String(minutes).padStart(2,"0")+":"+
+        String(seconds).padStart(2,"0")+"."+
+        String(milliseconds).padStart(3,"0");
+}
+
+function renderRecords(){
+    const table=document.getElementById("recordsTable");
+    table.innerHTML="";
+
+    records.forEach(record=>{
+        const row=document.createElement("tr");
+
+        [
+            record.team,
+            record.result,
+            formatTime(record.time),
+            record.passes,
+            record.category
+        ].forEach((value,index)=>{
+            const cell=document.createElement("td");
+            cell.textContent=value;
+
+            if(index===1){
+                cell.className=record.result==="CORRECT"
+                    ?"result-correct":"result-dq";
+            }
+
+            row.appendChild(cell);
+        });
+
+        table.appendChild(row);
+    });
+}
+
+function renderHistory(){
+    const table=document.getElementById("historyTable");
+    table.innerHTML="";
+
+    history.forEach(item=>{
+        const row=document.createElement("tr");
+
+        [item.team,item.word,item.action,formatTime(item.time)]
+            .forEach(value=>{
+                const cell=document.createElement("td");
+                cell.textContent=value;
+                row.appendChild(cell);
+            });
+
+        table.appendChild(row);
+    });
+}
+
+function nextTeam(){
+    if(!teams.length)return;
+
+    if(!turnCompleted&&(running||wordShown||currentCategory)){
+        if(!confirm("This team's turn is not finished. Proceed to the next team?"))return;
+
+        if(running)updateElapsed();
+
+        if(!turnCompleted)finishTurn("SKIPPED");
+    }
+
+    stopMusic();
+
+    currentTeamIndex++;
+
+    if(currentTeamIndex>=teams.length){
+        document.getElementById("status").textContent=
+            "ALL TEAMS HAVE FINISHED!";
+
+        document.getElementById("status").className="status success";
+        document.getElementById("wordDisplay").textContent="GAME OVER!";
+        document.getElementById("currentTeam").textContent="GAME COMPLETED";
+        document.getElementById("teamProgress").textContent=
+            "ALL TEAMS HAVE COMPLETED THEIR TURNS";
+
+        turnCompleted=true;
+        stopInterval();
+        updateButtons();
+        return;
+    }
+
+    resetTurn();
+    updateDisplay();
+}
+
+function restartGame(){
+    if(!confirm("Restart the entire game? All records will be cleared."))return;
+
+    currentTeamIndex=0;
+
+    wordBank={
+        TAO:getWords("peopleWords"),
+        BAGAY:getWords("thingWords"),
+        HAYOP:getWords("animalWords"),
+        LUGAR:getWords("placeWords")
+    };
+
+    records=[];
+    history=[];
+
+    resetTurn();
+    updateDisplay();
+    renderRecords();
+    renderHistory();
+}
+
+function backToSetup(){
+    if(!confirm("Return to setup? Current game records will be cleared."))return;
+
+    stopInterval();
+    stopMusic();
+
+    document.getElementById("gamePanel").classList.add("hidden");
+    document.getElementById("setupPanel").classList.remove("hidden");
+}
+</script>
+</body>
+</html>
