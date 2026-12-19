@@ -17,10 +17,7 @@ body{
     color:white;
 }
 
-.container{
-    max-width:1400px;
-    margin:auto;
-}
+.container{max-width:1400px;margin:auto}
 
 h1{
     text-align:center;
@@ -60,14 +57,8 @@ button{
     transition:.2s;
 }
 
-button:hover:not(:disabled){
-    transform:scale(1.04);
-}
-
-button:disabled{
-    opacity:.4;
-    cursor:not-allowed;
-}
+button:hover:not(:disabled){transform:scale(1.04)}
+button:disabled{opacity:.4;cursor:not-allowed}
 
 .primary{background:#ffd54a;color:#111}
 .green{background:#20c878;color:white}
@@ -87,6 +78,21 @@ button:disabled{
     display:grid;
     grid-template-columns:1fr 1.25fr;
     gap:20px;
+}
+
+.word-bank-toggle{
+    width:100%;
+    margin:10px 0;
+    background:#3989ee;
+    color:white;
+}
+
+.word-bank-fields{
+    margin-top:15px;
+    padding:15px;
+    background:#101827;
+    border-radius:10px;
+    border:1px solid #34445c;
 }
 
 .wheel-container{
@@ -139,18 +145,10 @@ button:disabled{
     text-shadow:2px 2px 3px #000;
 }
 
-.wheel-label:nth-child(1){
-    top:0;right:0;padding:20px 0 0 20px;
-}
-.wheel-label:nth-child(2){
-    bottom:0;right:0;padding:0 0 20px 20px;
-}
-.wheel-label:nth-child(3){
-    bottom:0;left:0;padding:0 20px 20px 0;
-}
-.wheel-label:nth-child(4){
-    top:0;left:0;padding:20px 20px 0 0;
-}
+.wheel-label:nth-child(1){top:0;right:0;padding:20px 0 0 20px}
+.wheel-label:nth-child(2){bottom:0;right:0;padding:0 0 20px 20px}
+.wheel-label:nth-child(3){bottom:0;left:0;padding:0 20px 20px 0}
+.wheel-label:nth-child(4){top:0;left:0;padding:20px 20px 0 0}
 
 .wheel-center{
     position:absolute;
@@ -213,9 +211,7 @@ button:disabled{
     animation:blink .5s infinite;
 }
 
-@keyframes blink{
-    50%{opacity:.4}
-}
+@keyframes blink{50%{opacity:.4}}
 
 .status{
     text-align:center;
@@ -228,7 +224,7 @@ button:disabled{
 
 .status.active{background:#254c7a}
 .status.success{background:#176b48}
-.status.{background:#8c2525}
+.status.dq{background:#8c2525}
 
 .team-display{
     text-align:center;
@@ -267,10 +263,7 @@ button:disabled{
     font-weight:bold;
 }
 
-.music-panel input{
-    width:150px;
-    margin:0;
-}
+.music-panel input{width:150px;margin:0}
 
 .small-note{
     color:#b8c3d4;
@@ -292,7 +285,7 @@ th,td{
 
 th{color:#ffd54a}
 
-.result-{color:#ff6868;font-weight:bold}
+.result-dq{color:#ff6868;font-weight:bold}
 .result-correct{color:#39d995;font-weight:bold}
 
 @media(max-width:850px){
@@ -311,6 +304,7 @@ th{color:#ffd54a}
 <h1>🎯HENYONG TOP PLAZA</h1>
 
 <div id="setupPanel" class="panel">
+
     <h2>GAME SETUP</h2>
 
     <label>Team Names (one team per line)</label>
@@ -321,6 +315,7 @@ th{color:#ffd54a}
             <label>Time Limit (seconds)</label>
             <input type="number" id="timeLimit" value="60" min="1">
         </div>
+
         <div>
             <label>Maximum Passes</label>
             <input type="number" id="maxPasses" value="3" min="1">
@@ -329,8 +324,25 @@ th{color:#ffd54a}
 
     <h3>WORD BANK</h3>
 
-    <label>TAO</label>
-    <textarea id="peopleWords" rows="4">Receptionist
+    <!-- WORD LIST TOGGLE -->
+    <button
+        type="button"
+        class="word-bank-toggle"
+        id="toggleWordListButton"
+        onclick="toggleWordList()"
+        aria-expanded="false">
+        SHOW WORD LIST
+    </button>
+
+    <p class="small-note">
+        Word list is hidden by default. Click SHOW WORD LIST to view or edit the words.
+    </p>
+
+    <!-- HIDDEN BY DEFAULT -->
+    <div id="wordBankFields" class="word-bank-fields hidden">
+
+        <label>TAO</label>
+        <textarea id="peopleWords" rows="4">Receptionist
 Jonard
 Santa Claus
 Guard
@@ -339,36 +351,38 @@ Hotel Manager
 Human Resources
 Accounting</textarea>
 
-    <label>BAGAY</label>
-    <textarea id="thingWords" rows="4">Toothpaste
+        <label>BAGAY</label>
+        <textarea id="thingWords" rows="4">Toothpaste
 Key
 Elevator
 Bed
 Telephone
 Duvet
-Trolley 
-Fire Extinguisher
-</textarea>
+Trolley
+Fire Extinguisher</textarea>
 
-    <label>HAYOP</label>
-    <textarea id="animalWords" rows="4">Top Plaza Events Place
+        <label>HAYOP</label>
+        <textarea id="animalWords" rows="4">Top Plaza Events Place
 Tph Annex
-Stockroom 
-Conference Room 
-Francesca Ballroom 
+Stockroom
+Conference Room
+Francesca Ballroom
 Top Plaza Annex Level 4
 Restaurant
 Pastry</textarea>
 
-    <label>LUGAR</label>
-    <textarea id="placeWords" rows="4">Buwaya
+        <label>LUGAR</label>
+        <textarea id="placeWords" rows="4">Buwaya
 Pagong
 Manok
 Kambing
-Baka 
+Baka
 Kabayo</textarea>
 
+    </div>
+
     <button class="primary" onclick="startGame()">START GAME</button>
+
 </div>
 
 <div id="gamePanel" class="hidden">
@@ -381,16 +395,19 @@ Kabayo</textarea>
     <div class="game-layout">
 
         <div class="panel">
+
             <h2 style="text-align:center">CATEGORY SPINNER</h2>
 
             <div class="wheel-container">
                 <div class="pointer"></div>
+
                 <div class="spin-wheel" id="wheel">
                     <div class="wheel-label">TAO</div>
                     <div class="wheel-label">BAGAY</div>
                     <div class="wheel-label">HAYOP</div>
                     <div class="wheel-label">LUGAR</div>
                 </div>
+
                 <div class="wheel-center">SPIN</div>
             </div>
 
@@ -399,9 +416,11 @@ Kabayo</textarea>
             </div>
 
             <div class="category-display" id="categoryDisplay">WAITING FOR SPIN</div>
+
         </div>
 
         <div class="panel">
+
             <h2 style="text-align:center">GAME AREA</h2>
 
             <div class="timer" id="timer">00:00.000</div>
@@ -434,6 +453,7 @@ Kabayo</textarea>
             <p class="small-note" style="text-align:center">
                 Music is original synthesized background audio. Browser audio may require a button click to start.
             </p>
+
         </div>
     </div>
 
@@ -472,6 +492,7 @@ Kabayo</textarea>
         <button class="primary" onclick="restartGame()">RESTART GAME</button>
         <button class="gray" onclick="backToSetup()">BACK TO SETUP</button>
     </div>
+
 </div>
 </div>
 
@@ -514,10 +535,11 @@ const melody=[
 ];
 
 function initializeAudio(){
-    if(audioContext) return;
 
-    const AudioContextClass =
-        window.AudioContext || window.webkitAudioContext;
+    if(audioContext)return;
+
+    const AudioContextClass=
+        window.AudioContext||window.webkitAudioContext;
 
     if(!AudioContextClass){
         alert("Your browser does not support Web Audio.");
@@ -534,6 +556,7 @@ function initializeAudio(){
 }
 
 function setMusicVolume(value){
+
     if(masterGain){
         masterGain.gain.setTargetAtTime(
             Number(value)/100,
@@ -544,7 +567,8 @@ function setMusicVolume(value){
 }
 
 function playTone(frequency,duration,type,volume){
-    if(!audioContext || !masterGain) return;
+
+    if(!audioContext||!masterGain)return;
 
     const oscillator=audioContext.createOscillator();
     const gain=audioContext.createGain();
@@ -570,24 +594,21 @@ function playTone(frequency,duration,type,volume){
 }
 
 function playMusicBeat(){
-    if(!musicPlaying || !audioContext) return;
+
+    if(!musicPlaying||!audioContext)return;
 
     const note=melody[musicStep%melody.length];
 
-    // Deep rhythmic bass
     playTone(note/2,0.45,"sawtooth",0.16);
 
-    // Suspenseful upper note
     if(musicStep%2===0){
         playTone(note*2,0.25,"triangle",0.045);
     }
 
-    // Game-show percussion pulse
     if(musicStep%4===0){
         playTone(65,0.18,"sine",0.32);
     }
 
-    // Short high-frequency tension accents
     if(musicStep%8===6){
         playTone(440,0.12,"square",0.025);
         playTone(554.37,0.12,"square",0.025);
@@ -597,13 +618,14 @@ function playMusicBeat(){
 }
 
 async function startMusic(){
+
     initializeAudio();
 
-    if(!audioContext) return;
+    if(!audioContext)return;
 
     await audioContext.resume();
 
-    if(musicPlaying) return;
+    if(musicPlaying)return;
 
     musicPlaying=true;
     musicStep=0;
@@ -619,6 +641,7 @@ async function startMusic(){
 }
 
 function stopMusic(){
+
     musicPlaying=false;
 
     if(musicInterval){
@@ -631,6 +654,7 @@ function stopMusic(){
 }
 
 function toggleMusic(){
+
     if(musicPlaying){
         stopMusic();
     }else{
@@ -638,16 +662,49 @@ function toggleMusic(){
     }
 }
 
+// WORD LIST SHOW / HIDE
+
+function toggleWordList(){
+
+    const wordBankFields=
+        document.getElementById("wordBankFields");
+
+    const toggleButton=
+        document.getElementById("toggleWordListButton");
+
+    const isHidden=
+        wordBankFields.classList.toggle("hidden");
+
+    if(isHidden){
+
+        toggleButton.textContent="SHOW WORD LIST";
+        toggleButton.setAttribute("aria-expanded","false");
+
+    }else{
+
+        toggleButton.textContent="HIDE WORD LIST";
+        toggleButton.setAttribute("aria-expanded","true");
+
+    }
+}
+
 // GAME LOGIC
 
 function getWords(id){
+
     return document.getElementById(id).value
-        .split("\n").map(w=>w.trim()).filter(w=>w.length>0);
+        .split("\n")
+        .map(w=>w.trim())
+        .filter(w=>w.length>0);
 }
 
 function startGame(){
-    const teamNames=document.getElementById("teamInput").value
-        .split("\n").map(t=>t.trim()).filter(t=>t.length>0);
+
+    const teamNames=
+        document.getElementById("teamInput").value
+        .split("\n")
+        .map(t=>t.trim())
+        .filter(t=>t.length>0);
 
     if(!teamNames.length){
         alert("Please enter at least one team.");
@@ -659,6 +716,7 @@ function startGame(){
 
     if(!Number.isFinite(timeLimit)||timeLimit<=0||
        !Number.isInteger(maxPasses)||maxPasses<1){
+
         alert("Enter a valid time limit and maximum passes.");
         return;
     }
@@ -692,11 +750,11 @@ function startGame(){
     renderRecords();
     renderHistory();
 
-    // Attempt audio initialization after user interaction.
     startMusic();
 }
 
 function resetTurn(){
+
     stopInterval();
     stopMusic();
 
@@ -726,6 +784,7 @@ function resetTurn(){
 }
 
 function updateDisplay(){
+
     if(!teams.length)return;
 
     document.getElementById("currentTeam").textContent=
@@ -736,6 +795,7 @@ function updateDisplay(){
 }
 
 function updateButtons(){
+
     const available=!turnCompleted;
 
     document.getElementById("spinButton").disabled=
@@ -757,9 +817,11 @@ function updateButtons(){
 const categories=["TAO","BAGAY","HAYOP","LUGAR"];
 
 function spinWheel(){
+
     if(turnCompleted||categorySpinning||currentCategory)return;
 
-    const availableCategories=categories.filter(c=>wordBank[c].length>0);
+    const availableCategories=
+        categories.filter(c=>wordBank[c].length>0);
 
     if(!availableCategories.length){
         alert("All words have been used!");
@@ -778,7 +840,9 @@ function spinWheel(){
 
     const extra=5*360;
     const current=rotation%360;
-    const adjustment=(360-centers[index]-current+360)%360;
+
+    const adjustment=
+        (360-centers[index]-current+360)%360;
 
     rotation+=extra+adjustment;
 
@@ -786,6 +850,7 @@ function spinWheel(){
         "rotate("+rotation+"deg)";
 
     setTimeout(()=>{
+
         if(turnCompleted)return;
 
         currentCategory=selected;
@@ -798,10 +863,12 @@ function spinWheel(){
 
         categorySpinning=false;
         updateButtons();
+
     },4100);
 }
 
 function getRandomWord(){
+
     const words=wordBank[currentCategory];
 
     if(!words||!words.length)return null;
@@ -812,13 +879,16 @@ function getRandomWord(){
 }
 
 function showWord(){
+
     if(!currentCategory||turnCompleted||wordShown)return;
 
     const word=getRandomWord();
 
     if(!word){
+
         document.getElementById("status").textContent=
             "NO MORE WORDS IN THIS CATEGORY.";
+
         return;
     }
 
@@ -836,24 +906,30 @@ function showWord(){
 }
 
 function startTimer(){
+
     if(running||turnCompleted)return;
 
     running=true;
     startTime=performance.now()-elapsedMs;
 
     timerInterval=setInterval(updateElapsed,10);
+
     updateButtons();
 }
 
 function updateElapsed(){
+
     if(!running||turnCompleted)return;
 
     elapsedMs=performance.now()-startTime;
 
     if(elapsedMs>=timeLimit*1000){
+
         elapsedMs=timeLimit*1000;
+
         updateTimerDisplay();
-        finishTurn(" – TIME EXPIRED");
+        finishTurn("DQ – TIME EXPIRED");
+
         return;
     }
 
@@ -861,6 +937,7 @@ function updateElapsed(){
 }
 
 function updateTimerDisplay(){
+
     const total=Math.floor(elapsedMs);
 
     const minutes=Math.floor(total/60000);
@@ -880,14 +957,17 @@ function updateTimerDisplay(){
 }
 
 function stopInterval(){
+
     if(timerInterval){
         clearInterval(timerInterval);
         timerInterval=null;
     }
+
     running=false;
 }
 
 function pauseTimer(){
+
     if(!running||turnCompleted)return;
 
     updateElapsed();
@@ -897,10 +977,12 @@ function pauseTimer(){
     stopInterval();
 
     document.getElementById("status").textContent="TIMER PAUSED";
+
     updateButtons();
 }
 
 function passWord(){
+
     if(!wordShown||!running||turnCompleted)return;
 
     updateElapsed();
@@ -914,20 +996,25 @@ function passWord(){
     addHistory("PASS");
 
     if(passes>=maxPasses){
+
         finishTurn("DQ – PASS");
+
         return;
     }
 
     const nextWord=getRandomWord();
 
     if(!nextWord){
+
         finishTurn("DQ – NO MORE WORDS");
+
         return;
     }
 
     currentWord=nextWord;
 
     document.getElementById("wordDisplay").textContent=currentWord;
+
     document.getElementById("status").textContent=
         "PASSED! GUESS THE NEXT WORD.";
 
@@ -935,6 +1022,7 @@ function passWord(){
 }
 
 function correctAnswer(){
+
     if(!wordShown||!running||turnCompleted)return;
 
     updateElapsed();
@@ -942,10 +1030,12 @@ function correctAnswer(){
     if(turnCompleted)return;
 
     addHistory("CORRECT");
+
     finishTurn("CORRECT");
 }
 
 function finishTurn(result){
+
     if(turnCompleted)return;
 
     if(running){
@@ -970,13 +1060,13 @@ function finishTurn(result){
     });
 
     document.getElementById("status").textContent=result;
+
     document.getElementById("status").className=
         result==="CORRECT"?"status success":"status dq";
 
     document.getElementById("wordDisplay").textContent=
         result==="CORRECT"?"CORRECT!":
         result==="DQ – TIME EXPIRED"?"TIME EXPIRED!":
-        result==="DQ – 3 PASSES"?"3 PASSES!":
         "DISQUALIFIED!";
 
     updateTimerDisplay();
@@ -985,6 +1075,7 @@ function finishTurn(result){
 }
 
 function addHistory(action){
+
     history.push({
         team:teams[currentTeamIndex],
         word:currentWord,
@@ -996,6 +1087,7 @@ function addHistory(action){
 }
 
 function formatTime(ms){
+
     const total=Math.floor(ms);
 
     const minutes=Math.floor(total/60000);
@@ -1008,10 +1100,13 @@ function formatTime(ms){
 }
 
 function renderRecords(){
+
     const table=document.getElementById("recordsTable");
+
     table.innerHTML="";
 
     records.forEach(record=>{
+
         const row=document.createElement("tr");
 
         [
@@ -1021,11 +1116,15 @@ function renderRecords(){
             record.passes,
             record.category
         ].forEach((value,index)=>{
+
             const cell=document.createElement("td");
+
             cell.textContent=value;
 
             if(index===1){
-                cell.className=record.result==="CORRECT"
+
+                cell.className=
+                    record.result==="CORRECT"
                     ?"result-correct":"result-dq";
             }
 
@@ -1037,27 +1136,39 @@ function renderRecords(){
 }
 
 function renderHistory(){
+
     const table=document.getElementById("historyTable");
+
     table.innerHTML="";
 
     history.forEach(item=>{
+
         const row=document.createElement("tr");
 
-        [item.team,item.word,item.action,formatTime(item.time)]
-            .forEach(value=>{
-                const cell=document.createElement("td");
-                cell.textContent=value;
-                row.appendChild(cell);
-            });
+        [
+            item.team,
+            item.word,
+            item.action,
+            formatTime(item.time)
+        ].forEach(value=>{
+
+            const cell=document.createElement("td");
+
+            cell.textContent=value;
+
+            row.appendChild(cell);
+        });
 
         table.appendChild(row);
     });
 }
 
 function nextTeam(){
+
     if(!teams.length)return;
 
     if(!turnCompleted&&(running||wordShown||currentCategory)){
+
         if(!confirm("This team's turn is not finished. Proceed to the next team?"))return;
 
         if(running)updateElapsed();
@@ -1070,18 +1181,24 @@ function nextTeam(){
     currentTeamIndex++;
 
     if(currentTeamIndex>=teams.length){
+
         document.getElementById("status").textContent=
             "ALL TEAMS HAVE FINISHED!";
 
         document.getElementById("status").className="status success";
+
         document.getElementById("wordDisplay").textContent="GAME OVER!";
+
         document.getElementById("currentTeam").textContent="GAME COMPLETED";
+
         document.getElementById("teamProgress").textContent=
             "ALL TEAMS HAVE COMPLETED THEIR TURNS";
 
         turnCompleted=true;
+
         stopInterval();
         updateButtons();
+
         return;
     }
 
@@ -1090,6 +1207,7 @@ function nextTeam(){
 }
 
 function restartGame(){
+
     if(!confirm("Restart the entire game? All records will be cleared."))return;
 
     currentTeamIndex=0;
@@ -1111,6 +1229,7 @@ function restartGame(){
 }
 
 function backToSetup(){
+
     if(!confirm("Return to setup? Current game records will be cleared."))return;
 
     stopInterval();
@@ -1118,7 +1237,9 @@ function backToSetup(){
 
     document.getElementById("gamePanel").classList.add("hidden");
     document.getElementById("setupPanel").classList.remove("hidden");
+
 }
 </script>
+
 </body>
 </html>
